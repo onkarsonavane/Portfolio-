@@ -36,7 +36,8 @@ details nav{flex-direction:column;text-align:left;gap:12px}
 </head>
 <body>
 <main>
-<details><summary aria-label="Menu">☰</summary><nav><a href="#work">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav></details>
+<details><summary aria-label="Menu">☰</summary><nav><a href="#home">Home</a><a href="#work">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a></nav></details>
+<section data-p="home">
 <header>
 <div class="photo" aria-hidden="true">OS</div>
 <h1>Onkar Sunil Sonavane</h1>
@@ -45,6 +46,8 @@ details nav{flex-direction:column;text-align:left;gap:12px}
 <a class="btn" href="resume.pdf" download="Onkar_Sonavane_Resume.pdf">Download CV</a>
 </header>
 
+</section>
+<section data-p="work" hidden>
 <h2 id="work">Experience</h2>
 <ul class="pipe">
 <li><h3>Lead Software Engineer, Virtusa</h3><span>Sep 2024 to present</span>
@@ -58,6 +61,8 @@ details nav{flex-direction:column;text-align:left;gap:12px}
 <li><h3>Process Associate, TCS</h3><span>Mar 2016 to Oct 2017</span></li>
 </ul>
 
+</section>
+<section data-p="skills" hidden>
 <h2 id="skills">Skills</h2>
 <dl>
 <div><dt>CI/CD and releases</dt><dd>Jenkins, GitLab CI/CD, GitLab Runner, TeamCity, Maven</dd></div>
@@ -67,19 +72,32 @@ details nav{flex-direction:column;text-align:left;gap:12px}
 <div><dt>Systems</dt><dd>Linux administration, Apache Spark support</dd></div>
 </dl>
 
+</section>
+<section data-p="projects" hidden>
 <h2 id="projects">Projects</h2>
 <h3>DTV</h3>
 <p>Set up DevOps tools, built end-to-end CI/CD pipelines and defined build plans with Development, QA and Product teams.</p>
 <h3 style="margin-top:20px">REED</h3>
 <p>Connected DevOps tools, ran full build and deployment cycles and resolved issues across teams.</p>
 
-<h2>Certifications and education</h2>
+</section>
+<section data-p="education" hidden>
+<h2 id="education">Certifications and education</h2>
 <p>AWS Certified Cloud Practitioner<br>AWS Certified DevOps Engineer<br>MCA, Modern College of Engineering, Pune University (2016)<br>BCA, Pune University (2014)</p>
 <p>Languages: English, Hindi, Marathi</p>
 
+</section>
+<section data-p="contact" hidden>
 <h2 id="contact">Contact</h2>
 <p><a href="mailto:sonavaneonkar55@gmail.com">sonavaneonkar55@gmail.com</a></p>
+</section>
 </main>
-<script>document.querySelectorAll("details a").forEach(a=>a.onclick=()=>a.closest("details").open=false)</script>
+<script>
+function show(){var h=location.hash.slice(1),all=document.querySelectorAll('section[data-p]');
+if(![].some.call(all,function(x){return x.dataset.p===h}))h='home';
+all.forEach(function(x){x.hidden=x.dataset.p!==h});
+document.querySelector('details').open=false;scrollTo(0,0)}
+addEventListener('hashchange',show);show();
+</script>
 </body>
 </html>
